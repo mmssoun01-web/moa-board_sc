@@ -89,7 +89,7 @@
 - [x] 손님이 `/dashboard.html`에 들어가면 로그인 화면으로 넘어감. 콘솔 오류 0개
 ### 내 도메인 연결 (교재 4-2절)
 - [x] **[사용자] 도메인 사기**: `sungcheolkim.com` (Cloudflare 등록, 만료 2027-12-19)
-- [ ] **[사용자] 도메인 자동 갱신 켜기**: 지금 꺼져 있음. Cloudflare **도메인 → 등록**에서 켭니다 (결제와 관련된 설정이라 직접)
+- [x] **[사용자] 도메인 자동 갱신**: 켜지 않기로 정함 (2026-12-19). 2027-12-19에 만료되며, 계속 쓰려면 그 전에 직접 갱신
 - [x] `wrangler.jsonc`에 `moa.sungcheolkim.com`(custom_domain)을 적고 push → 자동 배포 때 DNS와 HTTPS가 붙음 (커밋 `1df7c82`)
 - [x] Supabase Site URL을 `https://moa.sungcheolkim.com`으로 바꾸고, Redirect URLs에 `https://moa.sungcheolkim.com/**` 추가 (기존 2개는 그대로)
 - [x] 손님 창으로 새 주소의 테스트 보드를 엶: 「실시간 반영 중」, 콘솔 오류 0개, `README.md`는 404
