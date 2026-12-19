@@ -87,6 +87,13 @@
 - [x] Aside 손님 창(로그인 안 함)으로 배포 주소의 테스트 보드를 엶. 실시간 연결, 사진 카드 붙이기 됨
 - [x] 주인 화면에 카드가 약 1.8초 만에 나타남. 주인이 지우면 손님 화면에서도 약 1.1초 만에 사라짐
 - [x] 손님이 `/dashboard.html`에 들어가면 로그인 화면으로 넘어감. 콘솔 오류 0개
+### 내 도메인 연결 (교재 4-2절)
+- [x] **[사용자] 도메인 사기**: `sungcheolkim.com` (Cloudflare 등록, 만료 2027-12-19)
+- [ ] **[사용자] 도메인 자동 갱신 켜기**: 지금 꺼져 있음. Cloudflare **도메인 → 등록**에서 켭니다 (결제와 관련된 설정이라 직접)
+- [x] `wrangler.jsonc`에 `moa.sungcheolkim.com`(custom_domain)을 적고 push → 자동 배포 때 DNS와 HTTPS가 붙음 (커밋 `1df7c82`)
+- [x] Supabase Site URL을 `https://moa.sungcheolkim.com`으로 바꾸고, Redirect URLs에 `https://moa.sungcheolkim.com/**` 추가 (기존 2개는 그대로)
+- [x] 손님 창으로 새 주소의 테스트 보드를 엶: 「실시간 반영 중」, 콘솔 오류 0개, `README.md`는 404
+
 - [ ] **[사용자] 휴대폰으로 배포 주소 열어 보기**
   - 할 일: 휴대폰 브라우저에서 https://moa-board.mmssoun01.workers.dev 를 열어 첫 화면이 깨지지 않는지 봅니다.
 - [ ] **[사용자] 배포 주소에서 로그인해 보기**: 내 계정으로 로그인 → 보드 만들기가 되는지 확인 (비밀번호는 직접 입력)
@@ -236,7 +243,7 @@
 | 무엇 | 주소 |
 |---|---|
 | GitHub 레포 | https://github.com/mmssoun01-web/moa-board_sc |
-| 배포 주소 | https://moa-board.mmssoun01.workers.dev |
+| 배포 주소 | **https://moa.sungcheolkim.com** (기본 주소 https://moa-board.mmssoun01.workers.dev 도 열림) |
 | Cloudflare Worker | https://dash.cloudflare.com/13c1c096dcf7696e411eb8e760afe7ca/workers/services/view/moa-board/production |
 | Supabase 프로젝트 | https://supabase.com/dashboard/project/nlcxddfkfqwuqcsybpsx |
 | Clarity 프로젝트 | (4단계에서 채움) |
