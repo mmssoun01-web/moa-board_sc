@@ -1,0 +1,9 @@
+# 도구 작업 폴더
+.omc/
+.claude/
+.wrangler/
+
+# 비밀값
+.env
+.env.*
+supabase/.env
