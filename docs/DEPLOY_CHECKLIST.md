@@ -228,12 +228,13 @@
 
 ## 5단계: Google Search Console 등록
 
-- [ ] 0단계의 「Search Console 계정 정하기」가 끝났다
-- [ ] 「URL 접두어」 방식으로 배포 주소를 속성으로 추가한다
-- [ ] 소유 확인 방법으로 「HTML 태그」를 고르고, 받은 `<meta>` 태그를 `index.html`의 `<head>`에 넣는다
-- [ ] 커밋 → push → 다시 배포
-- [ ] Search Console에서 「확인」을 누른다
-- [ ] 「URL 검사」로 첫 화면 색인 생성을 요청한다
+- [x] 0단계의 「Search Console 계정 정하기」가 끝났다 (mmssoun01@gmail.com)
+- [x] 「URL 접두어」 방식으로 `https://moa.sungcheolkim.com/`을 속성으로 추가 (2026-12-19)
+- [x] 소유 확인 방법으로 「HTML 태그」를 고르고, 받은 `<meta>` 태그를 `public/index.html`의 `<head>`에 넣음. **지우면 확인이 풀리므로 계속 둔다** (파일에도 메모)
+- [x] 커밋 `0d6e1a3` → push → 자동 배포, 배포 주소에 태그가 올라간 것 확인
+- [x] Search Console에서 「확인」 → 「소유권이 확인됨」
+- [x] 「URL 검사」로 첫 화면 색인 생성을 요청 → 「색인 생성 요청됨」(우선순위 크롤링 대기열에 추가)
+- [ ] 며칠 뒤 Search Console에서 색인이 생겼는지 확인 (구글 검색에 나오기까지 며칠~몇 주)
 
 ---
 
@@ -255,3 +256,4 @@
 | Cloudflare Worker | https://dash.cloudflare.com/13c1c096dcf7696e411eb8e760afe7ca/workers/services/view/moa-board/production |
 | Supabase 프로젝트 | https://supabase.com/dashboard/project/nlcxddfkfqwuqcsybpsx |
 | Clarity 프로젝트 | https://clarity.microsoft.com/projects/view/zvf8ow9uw9/dashboard |
+| Search Console | https://search.google.com/search-console?resource_id=https%3A%2F%2Fmoa.sungcheolkim.com%2F (mmssoun01@gmail.com) |
