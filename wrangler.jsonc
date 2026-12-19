@@ -1,0 +1,10 @@
+// Cloudflare Workers 배포 설정. push하면 Cloudflare가 이 파일대로 `npx wrangler deploy`를 돌린다.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "moa-board",
+  "compatibility_date": "2026-12-19",
+  // public/ 안의 파일만 사이트 주소로 열린다. README·체크리스트·SQL은 밖에 있어서 404
+  "assets": {
+    "directory": "./public"
+  }
+}
