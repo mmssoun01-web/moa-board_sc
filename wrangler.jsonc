@@ -6,5 +6,7 @@
   // public/ 안의 파일만 사이트 주소로 열린다. README·체크리스트·SQL은 밖에 있어서 404
   "assets": {
     "directory": "./public"
-  }
+  },
+  // 내 도메인 주소. 배포할 때 Cloudflare가 DNS와 HTTPS 인증서를 알아서 붙인다
+  "routes": [{ "pattern": "moa.sungcheolkim.com", "custom_domain": true }]
 }
