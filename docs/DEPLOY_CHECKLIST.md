@@ -214,11 +214,15 @@
 
 ## 4단계: Microsoft Clarity 붙이기
 
-- [ ] Clarity에 새 프로젝트를 만든다 (사이트 주소: 배포 주소)
-- [ ] Clarity가 주는 추적 코드를 모든 HTML의 `<head>`에 넣는다
-- [ ] 커밋 → push → 다시 배포
-- [ ] 배포 주소를 몇 번 열어 본 뒤 Clarity 대시보드에 기록이 잡히는지 확인한다 (반영까지 최대 2시간)
-- [ ] 개인정보: Clarity가 입력칸(이메일·비밀번호)을 가리는 기본 설정이 켜져 있는지 확인한다
+- [x] Clarity에 새 프로젝트를 만든다: `moa-board`, 주소 `https://moa.sungcheolkim.com`, 프로젝트 ID `zvf8ow9uw9` (2026-12-19)
+- [x] Clarity가 주는 추적 코드를 모든 HTML의 `<head>`에 넣는다 (4개 페이지)
+  - `moa.sungcheolkim.com`에서만 켜지게 함 (내 PC, workers.dev 방문은 기록 안 함) (추가)
+  - 대시보드 위쪽의 내 이메일은 녹화에서 가리도록 `data-clarity-mask` 표시 (추가)
+- [x] 커밋 `83448e9` → push → 자동 배포. 배포 주소 4개 페이지 모두 코드 들어감
+- [x] 전송 확인: 앱 안 브라우저로 배포 주소를 열자 `b.clarity.ms/collect` 요청 3건 성공(204). Aside는 추적 차단 기능 때문에 Clarity가 막힘 (교재 6-2절과 같음)
+- [ ] Clarity 대시보드에 기록이 잡히는지 확인 (반영까지 최대 2시간)
+- [x] 개인정보: 마스킹 모드가 기본값 「균형 잡힘」(입력칸·민감한 텍스트 가림)인 것 확인
+- [ ] **[사용자] 방문 분석 안내 문구를 넣을지 정하기** (교재 6-2절): 예 「방문 분석을 위해 Microsoft Clarity를 씁니다 (쿠키 사용).」를 첫 화면 아래와 카드 붙이기 창에 한 줄
 
 ---
 
@@ -250,4 +254,4 @@
 | 배포 주소 | **https://moa.sungcheolkim.com** (기본 주소 https://moa-board.mmssoun01.workers.dev 도 열림) |
 | Cloudflare Worker | https://dash.cloudflare.com/13c1c096dcf7696e411eb8e760afe7ca/workers/services/view/moa-board/production |
 | Supabase 프로젝트 | https://supabase.com/dashboard/project/nlcxddfkfqwuqcsybpsx |
-| Clarity 프로젝트 | (4단계에서 채움) |
+| Clarity 프로젝트 | https://clarity.microsoft.com/projects/view/zvf8ow9uw9/dashboard |
