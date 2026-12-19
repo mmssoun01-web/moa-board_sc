@@ -43,7 +43,7 @@
 - [x] Google Search Console — mmssoun01@gmail.com (처음엔 mmssoun26 → 아래에서 전환)
 
 ### 남은 준비
-- [ ] **[사용자] Cloudflare 이메일 인증**
+- [x] **[사용자] Cloudflare 이메일 인증** — 2026-12-19 완료
   - 왜: 인증하지 않으면 Cloudflare 일부 기능이 막힐 수 있습니다.
   - 할 일: Mmssoun01@gmail.com 메일함에서 Cloudflare가 보낸 인증 메일을 열고 링크를 누릅니다. 메일이 없으면 Cloudflare 화면 위쪽 배너의 「확인 이메일 다시 보내기」를 누릅니다.
 - [x] Search Console 계정을 mmssoun01@gmail.com 으로 통일 (다른 서비스와 같은 계정). 브라우저에 이미 로그인된 계정이라 계정 선택만으로 전환됨. 5단계는 이 계정으로 진행
@@ -63,43 +63,36 @@
 
 ---
 
-## 2단계: Cloudflare Workers로 사이트 올리기 — ⏭ 건너뜀 (2026-12-19)
+## 2단계: Cloudflare Workers로 사이트 올리기 (교재 4-1절, 2026-12-19 완료)
 
-> 수업에서 사이트 올리는 곳을 Cloudflare가 아닌 다른 서비스로 쓴다고 해서 이 단계는 건너뜁니다.
-> 진행 중 만든 `wrangler.jsonc`, `.assetsignore` 는 지웠고, 내 PC 미리보기 서버도 껐습니다.
-> 수업에서 쓸 서비스가 정해지면 이 단계를 그 서비스 기준으로 다시 씁니다.
-> 그때까지 4단계(Clarity)·5단계(Search Console)와 3단계의 「Site URL 에 배포 주소 넣기」는 배포 주소가 없어서 미뤄 둡니다.
+> 방법: Workers + GitHub 연결. push하면 Cloudflare가 `wrangler.jsonc`대로 `npx wrangler deploy`를 실행합니다.
+> 교재는 cf(`cloudflare.config.ts`)를 썼지만, 이 PC에 이미 로그인된 wrangler로 미리 검사할 수 있어 `wrangler.jsonc`를 썼습니다.
 
-- [ ] **[사용자] 수업에서 쓰는 사이트 배포 서비스 이름 알려 주기**
+### 파일 정리
+- [x] 사이트 파일 6개(HTML 4개, app.js, style.css)를 `public/`으로 옮김. README, 체크리스트, SQL은 사이트에 안 올라감
+- [x] `wrangler.jsonc` 만들기: Worker 이름 `moa-board`, 올릴 폴더 `./public`
+- [x] `wrangler deploy --dry-run`으로 미리 검사: 올라가는 파일 6개
+- [x] 커밋 `730b955` → push
 
-모아보드는 빌드가 없는 HTML·CSS·JS라서, Workers의 **정적 파일(Static Assets)** 기능으로 파일을 그대로 올립니다.
+### Cloudflare 연결
+- [x] **[사용자] Cloudflare 이메일 인증**: 인증 전에는 「계정 확인」 창이 Workers 만들기 화면을 막음
+- [x] **[사용자] GitHub 권한 허락**: 「Cloudflare Workers and Pages」 앱 Authorize, 저장소 범위 선택
+- [x] Cloudflare에서 `moa-board_sc` 저장소 연결. 빌드 명령은 비우고, 배포 명령은 `npx wrangler deploy`
+- [x] 첫 배포 성공. 빌드 약 1분, 파일 6개 올라감
 
-### 설정 파일
-- [ ] `wrangler.jsonc` 만들기 — 프로젝트 이름(`moa-board`)과 올릴 폴더를 적는 파일
-- [ ] `.assetsignore` 만들기 — 사이트 주소로 공개하지 않을 파일 빼기 (`docs/`, `README.md`, 설정 파일 등)
-
-### 내 PC에서 먼저 확인
-- [ ] `wrangler dev`로 내 PC에서 Workers와 같은 방식으로 띄운다
-- [ ] Aside로 열어 첫 화면, 로그인, 보드 만들기, 카드 붙이기가 되는지 본다
-- [ ] `docs/DEPLOY_CHECKLIST.md` 주소로 들어가면 **열리지 않는지** 확인한다
-
-### 배포
-- [ ] `wrangler deploy` 로 배포한다
-- [ ] 받은 주소(`https://moa-board.<계정 이름>.workers.dev`)를 이 문서 맨 아래 「주소 모음」에 적는다
-- [ ] Aside로 배포 주소를 열어 첫 화면이 나오는지 확인한다
-- [ ] 로그인 → 보드 만들기 → 카드 붙이기 → 카드 지우기가 된다
-- [ ] 개발자 도구 콘솔에 빨간 오류가 없다
+### 배포 주소 확인
+- [x] 주소: **https://moa-board.mmssoun01.workers.dev**
+- [x] 사이트 파일 4개 주소: 200으로 열림. `README.md`, 체크리스트, `wrangler.jsonc`, SQL 주소: 404
+- [x] Supabase Site URL을 배포 주소로, Redirect URLs에 `https://moa-board.mmssoun01.workers.dev/**` 추가 (`http://localhost:5500/**`는 그대로 둠) (교재 5-1절)
+- [x] Aside 손님 창(로그인 안 함)으로 배포 주소의 테스트 보드를 엶. 실시간 연결, 사진 카드 붙이기 됨
+- [x] 주인 화면에 카드가 약 1.8초 만에 나타남. 주인이 지우면 손님 화면에서도 약 1.1초 만에 사라짐
+- [x] 손님이 `/dashboard.html`에 들어가면 로그인 화면으로 넘어감. 콘솔 오류 0개
 - [ ] **[사용자] 휴대폰으로 배포 주소 열어 보기**
-  - 할 일: 휴대폰 브라우저에 배포 주소를 입력해 첫 화면이 깨지지 않는지 봅니다.
-
-### push 하면 자동 배포 (선택)
-- [ ] **[사용자] Cloudflare와 GitHub 연결 승인**
-  - 왜: 연결해 두면 GitHub에 push 할 때마다 Cloudflare가 알아서 다시 배포합니다. 연결하지 않으면 매번 `wrangler deploy`를 실행하면 됩니다.
-  - 할 일: Claude가 열어 둔 Cloudflare 화면에서 「Connect」를 누르고, GitHub 권한 승인 화면에서 moa-board_sc 레포만 골라 승인합니다.
-- [ ] 연결 후 작은 수정을 push 해서 자동 배포되는지 확인한다
+  - 할 일: 휴대폰 브라우저에서 https://moa-board.mmssoun01.workers.dev 를 열어 첫 화면이 깨지지 않는지 봅니다.
+- [ ] **[사용자] 배포 주소에서 로그인해 보기**: 내 계정으로 로그인 → 보드 만들기가 되는지 확인 (비밀번호는 직접 입력)
+- [ ] 다음 push 때 자동 배포되는지 확인 (이 체크리스트를 push할 때 확인)
 
 ---
-
 ## 3단계: Supabase로 데이터 같이 쓰기
 
 | 지금 (브라우저) | 바꿀 곳 (Supabase) |
@@ -166,8 +159,8 @@
 | 이메일 로그인 | 켜짐 | 켜짐 (그대로) |
 | Confirm email (가입 확인 메일) | 켜짐 | **꺼짐** — 수업에서는 메일을 기다리지 않으려고 끔. 실제 서비스에서는 켠다 |
 | 비밀번호 최소 길이 | 6자 | 6자 (그대로) |
-| Redirect URLs (로그인 뒤 돌아와도 되는 주소) | 없음 | `http://localhost:5500/**` |
-| Site URL | `http://localhost:3000` | 그대로 — 배포 주소가 생기면 바꿈 |
+| Redirect URLs (로그인 뒤 돌아와도 되는 주소) | 없음 | `http://localhost:5500/**`, `https://moa-board.mmssoun01.workers.dev/**` |
+| Site URL | `http://localhost:3000` | `https://moa-board.mmssoun01.workers.dev` (2단계 배포 뒤) |
 
 - 왜 빠졌었나: 교재를 보기 전에 짠 체크리스트에 이 단계가 없었고, 테스트 계정을 DB에 직접 만들어서 확인 메일 문제가 드러나지 않았음
 
@@ -196,14 +189,14 @@
   - 손님이 dashboard.html 열기 → 로그인 화면으로 보냄
   - 콘솔 오류 0개
 - [ ] **[사용자] 정할 것 (6단계 때):** 가입자가 생기자 보안 점검에 「유출된 비밀번호 막기 꺼짐」(Leaked Password Protection) 경고 1개가 뜸. 교재대로 6-1절 공개 전 점검에서 정함 (무료 요금제에서는 못 켤 수 있음)
-- [ ] Supabase Auth 설정의 Site URL 에 배포 주소를 넣는다
-- [ ] 커밋 → push → 다시 배포
-  - [x] 커밋 `7474499` → push 완료, GitHub에서 확인 (2026-12-19). 배포는 배포 서비스가 정해진 뒤
+- [x] Supabase Auth 설정의 Site URL 에 배포 주소를 넣는다 (2단계 참고)
+- [x] 커밋 → push → 다시 배포
+  - [x] 커밋 `7474499` → push 완료, GitHub에서 확인 (2026-12-19). 배포는 2단계에서 Cloudflare로
 
 ### 확인 (두 사람이 필요)
 - [ ] **[사용자] 다른 기기로 같이 쓰기 테스트**
   - 할 일: 내 PC에서 보드를 만들고 링크를 휴대폰(또는 친구)에게 보냅니다. 휴대폰에서 카드를 붙이면 PC 화면에 새로고침 없이 나타나는지 봅니다. 휴대폰에서는 카드를 지울 수 없어야 합니다.
-- [ ] 시크릿 창에서도 링크로 보드가 보인다
+- [x] 시크릿 창에서도 링크로 보드가 보인다 (Aside 손님 창, 배포 주소)
 - [ ] 로그아웃 상태로 다른 사람 보드를 지울 수 없다
 
 ---
@@ -243,6 +236,7 @@
 | 무엇 | 주소 |
 |---|---|
 | GitHub 레포 | https://github.com/mmssoun01-web/moa-board_sc |
-| 배포 주소 | (2단계에서 채움) |
+| 배포 주소 | https://moa-board.mmssoun01.workers.dev |
+| Cloudflare Worker | https://dash.cloudflare.com/13c1c096dcf7696e411eb8e760afe7ca/workers/services/view/moa-board/production |
 | Supabase 프로젝트 | https://supabase.com/dashboard/project/nlcxddfkfqwuqcsybpsx |
 | Clarity 프로젝트 | (4단계에서 채움) |
